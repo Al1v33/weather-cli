@@ -48,7 +48,7 @@ weather-cli/
 - **Зависимости:** отсутствуют — только стандартная библиотека
 
 ```bash
-git clone https://github.com/<твой-логин>/weather-cli.git
+git clone https://github.com/Al1v33/weather-cli.git
 cd weather-cli
 
 # Linux / macOS / Git Bash:
