@@ -55,7 +55,7 @@ cd weather-cli
 export PYTHONPATH=src
 # Windows PowerShell:
 # $env:PYTHONPATH="src"
-
+```
 
 ## 6. Примеры запуска
 
