@@ -111,4 +111,4 @@ PYTHONPATH=src python -m unittest discover tests -v
 ## 10. Автор, группа
 - Дмитрук Валентина
 - Группа: ИТ-1
-- Репозиторий: 
+- Репозиторий: https://github.com/Al1v33/weather-cli
