@@ -61,22 +61,22 @@ export PYTHONPATH=src
 
 ```bash
 # 1) process: конвертация температур C -> F с подробным выводом
-python main.py -i data/input.txt -o data/output.txt --mode process --to-fahrenheit -v
+py main.py -i data/input.txt -o data/output.txt --mode process --to-fahrenheit -v
 
 # 2) analyze: применить фильтр осадков через WeatherReport и показать историю
-python main.py -i data/input.txt --mode analyze --min-mm 5 -v
+py main.py -i data/input.txt --mode analyze --min-mm 5 -v
 
 # 3) stats: сводная статистика по данным
-python main.py -i data/input.txt --mode stats
+py main.py -i data/input.txt --mode stats
 
 # 4) process: нормализация давления относительно эталона
-python main.py -i data/input.txt --mode process --pressure-reference 750
+py main.py -i data/input.txt --mode process --pressure-reference 750
 
 # 5) комбинация нескольких преобразователей
-python main.py -i data/input.txt --mode process --to-fahrenheit --min-mm 5 -v
+py main.py -i data/input.txt --mode process --to-fahrenheit --min-mm 5 -v
 
 # 6) справка
-python main.py --help
+py main.py --help
 ```
 ## 7. Формат входного файла
 Основной формат — .txt, одно число в строке:
