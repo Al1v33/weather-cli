@@ -2,30 +2,51 @@
 
 | Сценарий | Команда | Код выхода | Результат |
 |---|---|---|---|
-| Нет файла | `python main.py -i data/missing.txt` | 1 | сообщение «файл не найден» |
-| Путь — папка | `python main.py -i data/` | 1 | сообщение «путь не является файлом» |
-| Битый JSON | `python main.py -i data/broken.json` | 3 | сообщение «битый JSON» |
-| Нет прав на запись | `python main.py -i data/input.txt -o /root/out.txt` | 2 | сообщение «нет прав на запись» |
-| Пустой файл | `python main.py -i data/empty.txt` | 0 | предупреждение + пустой результат |
+| Нет файла | `py main.py -i data/missing.txt` | 1 | сообщение «файл не найден» |
+| Путь — папка | `py main.py -i data/` | 1 | сообщение «путь не является файлом» |
+| Битый JSON | `py main.py -i data/broken.json` | 3 | сообщение «битый JSON» |
+| Нет прав на запись | `py main.py -i data/input.txt -o C:/Windows/System32/out.txt` | 2 | сообщение «нет прав на запись» |
+| Пустой файл | `py main.py -i data/empty.txt` | 0 | предупреждение + пустой результат |
 
 ## Как проверить
 
-```bash
-export PYTHONPATH=src
+```powershell
+$env:PYTHONPATH = "src"
+```
 
-# нет файла -> 1
-python main.py -i data/missing.txt; echo $?
+### 1. Нет файла - код 1
 
-# путь — папка -> 1
-python main.py -i data/; echo $?
+```powershell
+py main.py -i data/missing.txt
+$LASTEXITCODE
+```
 
-# битый JSON -> 3
-echo "{ bad json" > data/broken.json
-python main.py -i data/broken.json; echo $?
+### 2. Путь - папка - код 1
 
-# пустой файл -> 0 + warning
-: > data/empty.txt
-python main.py -i data/empty.txt; echo $?
+```powershell
+py main.py -i data/
+$LASTEXITCODE
+```
 
-# нет прав на запись -> 2
-python main.py -i data/input.txt -o /root/out.txt; echo $?
+### 3. Битый JSON - код 3
+
+```powershell
+Set-Content -Path data/broken.json -Value "{ bad json"
+py main.py -i data/broken.json
+$LASTEXITCODE
+```
+
+### 4. Пустой файл - код 0 + предупреждение
+
+```powershell
+New-Item -Path data/empty.txt -ItemType File -Force
+py main.py -i data/empty.txt
+$LASTEXITCODE
+```
+
+### 5. Нет прав на запись - код 2
+
+```powershell
+py main.py -i data/input.txt -o C:/Windows/System32/out.txt
+$LASTEXITCODE
+```
