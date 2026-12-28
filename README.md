@@ -62,19 +62,26 @@ export PYTHONPATH=src
 ```bash
 # 1) process: конвертация температур C -> F с подробным выводом
 py main.py -i data/input.txt -o data/output.txt --mode process --to-fahrenheit -v
-
+```
+```bash
 # 2) analyze: применить фильтр осадков через WeatherReport и показать историю
 py main.py -i data/input.txt --mode analyze --min-mm 5 -v
+```
 
+```bash
 # 3) stats: сводная статистика по данным
 py main.py -i data/input.txt --mode stats
-
+``` 
+```bash
 # 4) process: нормализация давления относительно эталона
 py main.py -i data/input.txt --mode process --pressure-reference 750
+```
 
+```bash
 # 5) комбинация нескольких преобразователей
 py main.py -i data/input.txt --mode process --to-fahrenheit --min-mm 5 -v
-
+```
+```bash
 # 6) справка
 py main.py --help
 ```
